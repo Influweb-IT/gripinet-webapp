@@ -376,7 +376,9 @@
                     "config": {
                       "type": "iframeEmbed",
                       "url": "https://hivlab.github.io/gripiradar/#{lang}",
-                      "title": "Gripiradar"
+                      "title": "Gripiradar",
+                      "autoResize": false,
+                      "height": "100vh"
                     }
                   }
                 }

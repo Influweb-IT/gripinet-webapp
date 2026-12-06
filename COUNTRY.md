@@ -14,8 +14,11 @@ The kit's default texts (unsubscribe pages) exist only in `en`/`it`: `et`/`ru` f
 ## Pages and integrations
 
 - `/results`: kit `iframeEmbed` extension embedding the HIV lab dashboard
-  `https://hivlab.github.io/gripiradar/#{lang}` (auto-resize: the page must load
-  `@iframe-resizer/child` v5). Replaces the former `ResultsIFrame` component.
+  `https://hivlab.github.io/gripiradar/#{lang}`, fixed height `100vh` (`autoResize: false`), as the
+  former `ResultsIFrame` component it replaces. Don't turn auto-resize on: the dashboard doesn't
+  load `@iframe-resizer/child`, and a Quarto dashboard fills its viewport, so it has no content
+  height to report anyway. Without the child script the iframe stays at the browser's default
+  150px and the charts render squashed.
 - Third parties in `nginx/snippets/csp.conf`: reCAPTCHA and `https://hivlab.github.io`.
 - Extra pages (markdown): `/info`, `/survey-data`, `/study-consent`; study extension info on `/home`.
 
